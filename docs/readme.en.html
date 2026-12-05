@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murphy · Codex Quota Card</title><style>body{font:16px/1.8 Segoe UI,Microsoft YaHei UI,sans-serif;background:#0c1420;color:#dceaf7;max-width:900px;margin:40px auto;padding:0 24px}a{color:#8fd4ff}h1,h2{line-height:1.3;margin-top:40px}img{max-width:100%;max-height:540px;display:block;margin:24px 0;border-radius:12px}pre{background:#182a3c;padding:20px;overflow:auto;border-radius:12px}code{font-family:Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #32495d;padding:12px;text-align:left}li{margin:8px 0}</style></head><body><a href="preview.html">← 界面预览 / Gallery</a><h1 id="codex-quota-card">Codex Quota Card</h1>
+<p><strong>Your Codex quota, one glance away.</strong> A Windows 11 taskbar tile and floating glass widget, by <strong>Murphy</strong>.</p>
+<p><a href="readme.zh-CN.html">简体中文</a> · <a href="guide.en.html">Getting started</a> · <a href="preview.html">Local gallery</a> · <a href="https://t.me/Mu2phy">Telegram @Mu2phy</a></p>
+<p>Keep multiple accounts visible without opening a dashboard. See remaining quota in the taskbar, leave a small capsule on your desktop, or tuck it against a screen edge.</p>
+<p><img alt="Actual detail view with fictional Studio and Personal accounts" src="assets/en-detail.png"></p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Multiple accounts:</strong> separate browser sign-ins and local profiles, account labels, manual refresh and automatic polling every 90 seconds.</li>
+<li><strong>Three taskbar layouts:</strong> Standard, Simple and Detailed. Detailed adds plan, available reset credits and time until the first quota window resets.</li>
+<li><strong>Choose a display:</strong> follow the Windows primary display or select a specific display. A disconnected display falls back to primary while preserving your choice.</li>
+<li><strong>Floating widget:</strong> liquid or thick ring meters, four-edge docking, hover expansion and a separate circular restore arrow.</li>
+<li><strong>Appearance:</strong> light/dark themes, shared accent, independent window/float transparency and blur, floating scale and font size.</li>
+<li><strong>简体中文 / English:</strong> live language switching, saved across restarts.</li>
+</ul>
+<p><img alt="Detailed taskbar layout" src="assets/tile-2.png"></p>
+<p><strong>Percentages show remaining quota.</strong> The refresh-shaped symbol is the number of available reset credits; it does not spend a credit. Missing or failed readings display <code>—</code>, never a fabricated zero. See the <a href="guide.en.html#5-read-the-numbers-correctly">number guide</a>.</p>
+<h2 id="try-without-signing-in">Try without signing in</h2>
+<p>On Windows 11 with .NET Framework 4.8:</p>
+<pre><code>
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Demo -Language en
+
+</code></pre>
+<p>The demo runs the real application with fictional Studio/Personal data. It does not launch Codex, open sign-in pages or request quota. Demo preferences live separately in <code>%LOCALAPPDATA%\CodexTaskbarGlass-Demo</code>. Change language in settings, or quit the demo before relaunching with another startup language.</p>
+<p>Gallery images are captured from actual WPF controls using sample data, composited onto a neutral background for legibility. They are not desktop blur captures. Run the demo to see live glass, hover and docking.</p>
+<h2 id="connect-accounts">Connect accounts</h2>
+<p>Install a <a href="https://nodejs.org/en/download">supported Node.js LTS</a> and the native Windows <code>codex.exe</code> from <a href="https://github.com/openai/codex">OpenAI Codex</a>. Node 18 is the code's minimum, not the recommended installation. No npm packages are required.</p>
+<pre><code>
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+
+</code></pre>
+<p>Open <strong>Settings → Accounts</strong>, enter a label, then choose <strong>Add &amp; sign in</strong>. Finish one official browser sign-in before adding another. If the CLI is not discoverable, put its absolute executable path in a local <code>codex-path.txt</code> beside the app. Do not share that machine-specific file.</p>
+<p>Follow the <a href="guide.en.html">complete setup and quota guide</a> for executable discovery, monitor behavior, storage and troubleshooting.</p>
+<h2 id="implementation">Implementation</h2>
+<table><tbody>
+<tr><th>Part</th><th>Responsibility</th></tr>
+<tr><td><code>Tile.cs</code>, <code>Floating.cs</code></td><td>WPF settings, taskbar placement, quota views and floating animations</td></tr>
+<tr><td><code>Monitors.cs</code>, <code>Language.cs</code>, <code>Translations.cs</code></td><td>Display selection, demo mode and language switching</td></tr>
+<tr><td><code>GlassBackdrop.cs</code>, XAML themes</td><td>Clipped Windows composition glass and appearance</td></tr>
+<tr><td><code>AccentPicker.cs</code>, <code>PanelDismissal.cs</code></td><td>Color editor, outside-click dismissal and taskbar stacking repair</td></tr>
+<tr><td><code>backend.cjs</code></td><td>Node built-ins; isolated Codex app-server sign-in and quota reads</td></tr>
+</tbody></table>
+<p><code>build.ps1</code> uses the Windows .NET Framework C# compiler and local WPF/WinRT metadata; Visual Studio and npm restore are not required. The standalone source includes its icon and manifest. <a href="BACKEND.md">BACKEND.md</a> describes the protocol and isolation design (Chinese).</p>
+<h2 id="verification">Verification</h2>
+<pre><code>
+node --test test/backend.test.cjs
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\verify.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\test\language.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\test\monitors.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\test\composited-mask.ps1 -Full
+
+</code></pre>
+<p>Desktop tests briefly show windows and need an unlocked interactive session. Avoid other mouse clicks while they run: real outside clicks intentionally dismiss unpinned panels. Backend tests use a fake app-server and temporary profiles; no account or network is needed.</p>
+<h2 id="limits-and-privacy">Limits and privacy</h2>
+<p>Windows 11 is the target. Taskbar placement depends on Explorer's window and accessibility structure; future Windows builds can change it. Two actual displays, including a negative-coordinate secondary display, were tested at 100% scaling. Mixed-DPI physical dragging has not been verified. A display without a taskbar uses its work-area bottom edge. Fullscreen apps and hidden taskbars can hide the tile.</p>
+<p>Quota reads depend on the installed Codex CLI's app-server protocol and account fields. Credentials remain in app profiles under <code>%LOCALAPPDATA%\CodexTaskbarGlass</code>; never upload that folder. The utility does not submit model requests or spend reset credits.</p>
+<p>Independent project by <strong>Murphy</strong>, not an official OpenAI product. Contact: <a href="https://t.me/Mu2phy">Telegram @Mu2phy</a>.</p>
+<p>No open-source license has been specified.</p></body></html>

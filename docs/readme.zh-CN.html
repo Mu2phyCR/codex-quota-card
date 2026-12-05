@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murphy · Codex Quota Card</title><style>body{font:16px/1.8 Segoe UI,Microsoft YaHei UI,sans-serif;background:#0c1420;color:#dceaf7;max-width:900px;margin:40px auto;padding:0 24px}a{color:#8fd4ff}h1,h2{line-height:1.3;margin-top:40px}img{max-width:100%;max-height:540px;display:block;margin:24px 0;border-radius:12px}pre{background:#182a3c;padding:20px;overflow:auto;border-radius:12px}code{font-family:Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #32495d;padding:12px;text-align:left}li{margin:8px 0}</style></head><body><a href="preview.html">← 界面预览 / Gallery</a><h1 id="codex-额度卡片">Codex 额度卡片</h1>
+<p><strong>抬眼就能看见 Codex 剩余额度。</strong> Murphy 制作的 Windows 11 任务栏磁贴与玻璃悬浮窗。</p>
+<p><a href="readme.en.html">English</a> · <a href="guide.zh-CN.html">上手指南</a> · <a href="preview.html">本地界面预览</a> · <a href="https://t.me/Mu2phy">Telegram @Mu2phy</a></p>
+<p>多个账号一起看，不必反复打开额度页面。可以放在任务栏、作为桌面胶囊，也可以吸附到屏幕边缘，悬停再展开。</p>
+<p><img alt="使用 Studio 和 Personal 虚构账号的实际详情界面" src="assets/zh-CN-detail.png"></p>
+<h2 id="能做什么">能做什么</h2>
+<ul>
+<li><strong>多账号独立登录：</strong> 每个账号单独网页登录和保存本地资料，支持备注、手动刷新及每 90 秒自动读取。</li>
+<li><strong>三种磁贴样式：</strong> 标准、简洁、详细；详细展示账号、套餐、剩余额度、可用重置次数和首个额度窗口的重置倒计时。</li>
+<li><strong>选择显示器：</strong> 跟随 Windows 主屏或固定在某块显示器。断开时暂回主屏，仍保留原来的选择。</li>
+<li><strong>悬浮窗：</strong> 液体与粗环形两种外观、四边吸附、悬停展开、独立圆形返回箭头。</li>
+<li><strong>外观设置：</strong> 深浅主题、统一强调色、窗口与悬浮窗独立透明度/毛玻璃、悬浮窗大小与字号。</li>
+<li><strong>简体中文 / English：</strong> 立即切换，重启后保留选择。</li>
+</ul>
+<p><img alt="详细任务栏磁贴" src="assets/tile-2.png"></p>
+<p><strong>百分比代表剩余额度。</strong> 刷新形图标后的数字是可用重置次数，不是消耗次数的按钮。缺失或读取失败显示 <code>—</code>，不会伪装成 0。详见<a href="guide.zh-CN.html">读数说明</a>。</p>
+<h2 id="不登录也能试用">不登录也能试用</h2>
+<p>在安装了 .NET Framework 4.8 的 Windows 11 上运行：</p>
+<pre><code>
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Demo -Language zh-CN
+
+</code></pre>
+<p>演示运行的就是实际程序，使用 Studio / Personal 虚构数据，不启动 Codex、不打开登录页面、不请求额度。演示配置独立保存在 <code>%LOCALAPPDATA%\CodexTaskbarGlass-Demo</code>。可以在设置中直接切换语言；命令行语言参数只在新实例启动时生效。</p>
+<p>预览图来自实际 WPF 控件的示例数据渲染，使用中性底色以便阅读，不冒充桌面毛玻璃截图。运行演示程序可查看实时玻璃、悬停和吸附动画。</p>
+<h2 id="连接自己的账号">连接自己的账号</h2>
+<p>安装<a href="https://nodejs.org/en/download">仍受支持的 Node.js LTS</a>，以及 <a href="https://github.com/openai/codex">OpenAI Codex</a> 的 Windows 原生 <code>codex.exe</code>。代码最低要求 Node 18，新安装请使用受支持的 LTS。后端只用 Node 内置模块，无需安装 npm 依赖。</p>
+<pre><code>
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+
+</code></pre>
+<p>打开<strong>设置 → 账号</strong>，输入备注并点击<strong>添加账号并网页登录</strong>。完成一个账号的官方网页登录后，再添加下一个。若无法找到 CLI，在程序旁的本地 <code>codex-path.txt</code> 中填写 <code>codex.exe</code> 的绝对路径；不要把这个机器专用文件上传。</p>
+<p>从依赖安装、首次启动到读懂额度，请查看<a href="guide.zh-CN.html">完整上手指南</a>。</p>
+<h2 id="实现结构">实现结构</h2>
+<table><tbody>
+<tr><th>文件</th><th>用途</th></tr>
+<tr><td><code>Tile.cs</code>、<code>Floating.cs</code></td><td>WPF 设置、任务栏布局、额度与浮窗动画</td></tr>
+<tr><td><code>Monitors.cs</code>、<code>Language.cs</code>、<code>Translations.cs</code></td><td>显示器选择、演示模式、语言切换</td></tr>
+<tr><td><code>GlassBackdrop.cs</code>、XAML</td><td>按形状裁切的 Windows 合成玻璃与控件外观</td></tr>
+<tr><td><code>AccentPicker.cs</code>、<code>PanelDismissal.cs</code></td><td>选色、点外关闭及任务栏层级修复</td></tr>
+<tr><td><code>backend.cjs</code></td><td>通过隔离的 Codex app-server 登录、只读查询额度</td></tr>
+</tbody></table>
+<p><code>build.ps1</code> 使用 Windows 自带 .NET Framework C# 编译器、WPF 和 WinRT 元数据，源码包含图标与清单，不需要 Visual Studio 或 npm restore。<a href="BACKEND.md">后端说明</a>介绍协议与账号隔离。</p>
+<h2 id="验证">验证</h2>
+<pre><code>
+node --test test/backend.test.cjs
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\verify.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\test\language.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\test\monitors.ps1
+
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\test\composited-mask.ps1 -Full
+
+</code></pre>
+<p>桌面测试会短暂显示窗口，需要已解锁的 Windows 桌面。测试期间请避免其他鼠标点击，因为未置顶面板本来就会点外关闭。后端测试使用模拟 app-server 和临时配置，无需网络或真实账号。</p>
+<h2 id="当前限制与本地数据">当前限制与本地数据</h2>
+<p>目标平台为 Windows 11。任务栏定位依赖 Explorer 窗口和辅助功能结构，Windows 更新可能影响兼容性。已在两块真实显示器上验证，包括负坐标副屏，两屏缩放均为 100%；不同 DPI 显示器间的实体拖拽尚未验收。所选屏未开启任务栏时，磁贴放在该屏工作区底边。全屏程序及隐藏的任务栏可能让磁贴隐藏。</p>
+<p>额度依赖本机 Codex CLI 的 app-server 协议及账号实际返回字段，只展示来源提供的信息。本地登录资料保存在 <code>%LOCALAPPDATA%\CodexTaskbarGlass</code> 的独立账号目录中，请勿上传该目录。程序不会发起模型请求，也不会消耗重置次数。</p>
+<p>作者 <strong>Murphy</strong>。联系：<a href="https://t.me/Mu2phy">Telegram @Mu2phy</a>。独立项目，非 OpenAI 官方产品。</p>
+<p>本项目尚未指定开源许可证。</p></body></html>
