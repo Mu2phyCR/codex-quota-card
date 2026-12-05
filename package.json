@@ -1,0 +1,13 @@
+{
+  "name": "codex-taskbar-glass-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated per-account Codex quota backend for the Windows 11 taskbar tile",
+  "main": "backend.cjs",
+  "scripts": {
+    "test": "node --test test/backend.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,25 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DropShadowEffect x:Key="InkShadow" Color="#000812" BlurRadius="3" ShadowDepth="1" Opacity="1"/>
+  <LinearGradientBrush x:Key="Pearl" StartPoint="0,0" EndPoint=".7,1">
+    <GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#CCF5FF" Offset=".55"/><GradientStop Color="#8ECBD7" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ControlGlass" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#BE344A61" Offset="0"/><GradientStop Color="#C81A2A3B" Offset="1"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="Ink" Color="#F6FAFF"/>
+  <SolidColorBrush x:Key="Bright" Color="White"/>
+  <SolidColorBrush x:Key="ControlEdge" Color="#609EBDCC"/>
+  <SolidColorBrush x:Key="Hover" Color="#D73A5268"/>
+  <SolidColorBrush x:Key="Focus" Color="#A5E9EF"/>
+  <SolidColorBrush x:Key="Pressed" Color="#EE1B4553"/>
+  <SolidColorBrush x:Key="Selection" Color="#4BA7A9"/>
+  <SolidColorBrush x:Key="FocusedFieldInk" Color="#080B0E"/>
+  <SolidColorBrush x:Key="FieldEdge" Color="#78859FAD"/>
+  <SolidColorBrush x:Key="FieldFocus" Color="#A7EDF1"/>
+  <SolidColorBrush x:Key="TrackFill" Color="#98E9E5"/>
+  <SolidColorBrush x:Key="TrackRest" Color="#AF617182"/>
+  <SolidColorBrush x:Key="RailOff" Color="#363636"/>
+  <SolidColorBrush x:Key="RailEdge" Color="#858585"/>
+  <SolidColorBrush x:Key="KnobOff" Color="#BDBDBD"/>
+  <SolidColorBrush x:Key="RailOn" Color="#DD277A83"/>
+</ResourceDictionary>

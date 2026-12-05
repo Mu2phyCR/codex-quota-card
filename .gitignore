@@ -1,0 +1,16 @@
+*.exe
+*.dll
+*.pdb
+*.log
+*.tmp
+*.before-*
+codex-path.txt
+tiles.json
+profiles/
+auth.json
+config.toml
+test/*-20261205/
+showcase-draft/
+preview-build/
+横排样例.png
+node_modules/
